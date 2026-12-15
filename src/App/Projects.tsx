@@ -1,6 +1,6 @@
 import './Projects.css'
-import AtmosphereRenderingImage from '/atmosphere_rendering.png'
-import HybridRendererImage from '/hybrid_renderer.png'
+import AtmosphereRenderingImage from '/projects/atmosphere_rendering.png'
+import HybridRendererImage from '/projects/hybrid_renderer.png'
 
 interface ProjectDescription {
     name: string,
@@ -14,32 +14,29 @@ const PROJECT_LIST: ProjectDescription[] = [
         name: "Atmosphere Rendering",
         url: "https://github.com/nemjit001/atmosphere-rendering",
         description: [
-            `This project is a custom implementation of Unreal Engine's atmosphere rendering pipeline described in
+            `This project is a custom HLSL based implementation of Unreal Engine's atmosphere rendering pipeline described in
             the paper "A Scalable and Production Ready Sky and Atmosphere Rendering Technique" by Sébastien Hillaire (2020)`,
-            `The render pipeline was implemented in EA SEED's Gigi Rendering Framework. The render pipeline can be reused by other techniques,
-            acting as a drop-in replacement for a regular sky box.`
+            `I wanted to learn about atmospheric scattering models and skybox rendering with a dynamic time of day.`,
+            `I read multiple papers on sky and atmosphere rendering, and referenced sources on raymarching.`,
+            `By using an existing R&D graphics framework, I implemented an accurate, production-ready, real-time sky atmosphere model in a time frame of 2 weeks.
+            The result is an atmospheric scattering model with support for atmospheric attenuation of surface colors.`,
+            `The render pipeline runs in real-time at 0.4ms per frame @ 1280x720 on an RTX 3080.`
         ],
         image: AtmosphereRenderingImage
     },
-    // {
-    //     name: "Bonsai",
-    //     url: "https://github.com/nemjit001/bonsai-renderer",
-    //     description: [
-    //         `Bonsai is a high performance render engine written in C++, with the aim of being completely cross platform and highly customizable in regards
-    //         to the render pipeline used for scenes. It is actively being developed.`,
-    //         `The render framework allows fast implementation of render techniques through its flexible render graph system, with support for both rasterization and
-    //         ray tracing. The default render backend uses Vulkan 1.3, with long term plans for DirectX12 support.`
-    //     ]
-    // },
     {
         name: "Hybrid Renderer",
         url: "https://github.com/nemjit001/hybrid-renderer",
         description: [
-            `This project showcases combining a hybrid rendering pipeline (rasterization + ray tracing) with stochastic LOD sampling,
-            implemented using Vulkan 1.3 and the Vulkan ray tracing extensions.`,
-            `The implementation provides a reference path tracer implemented using RTX raytracing, and a Hybrid Rendering pipeline
-            that combines a standard deferred shading setup with raytraced direct illumination.`,
-            `The Stochastic LOD sampling blends model LODs in both a rasterized G-Buffer pass and in the raytracing passes.`
+            `During my Master's I got the opportunity to do a small project for personal research in a time frame of 3 months.`,
+            `I wanted to learn about how a deferred shading pipeline could be combined with ray traced direct illumination,
+            and how dithered LoD blending for meshes could be adjusted to work with a rasterized G-Buffer.`,
+            `I implemented a custom rendering framework with hardware ray tracing support and a G-Buffer pass for deferred lighting.
+            I added support for ray traced direct illumination using the Vulkan hardware ray tracing extensions.
+            To validate my rasterized output, I implemented a naive reference path tracer.`,
+            `By working closely with my supervisor and continuously keeping the work scope in check, the project was delivered in a time frame of 3 months.
+            The final renderer supports stochastic sampling of 2 G-Buffers with direct ray traced illumination and temporal accumulation.`,
+            `The render pipeline runs in real-time at 13.2ms per frame @ 1280x720 on an RTX 3080, with full BLAS/TLAS rebuilds each frame for 400 mesh entities.`
         ],
         image: HybridRendererImage
     },
@@ -48,13 +45,13 @@ const PROJECT_LIST: ProjectDescription[] = [
 function ProjectEntry(idx: number, project: ProjectDescription) {
     return (
         <div key={idx} className='project'>
-            <h3>{project.name}</h3>
-            <a href={project.url} target="_blank">{project.url}</a>
-            <div className='project-description'>
+            <div className='project-key-art'>
                 { project.image !== undefined && <img src={project.image} role='none'/> }
-                <div>
-                    { project.description.map((content, idx) => <p key={idx}>{content}</p>) }
-                </div>
+                <a href={project.url}>{project.url}</a>
+            </div>
+            <div>
+                <h3>{project.name}</h3>
+                { project.description.map((content, idx) => <p key={idx}>{content}</p>) }
             </div>
         </div>
     );
@@ -63,12 +60,8 @@ function ProjectEntry(idx: number, project: ProjectDescription) {
 function Projects() {
     return (
         <>
-            <h2>Graphics projects</h2>
-            <section>
-                <p>
-                    Below are my open-source graphics projects. These projects are publicly available and represent my abilities as a graphics programmer and software engineer.
-                </p>
-            </section>
+            <h2>Graphics Projects</h2>
+            <hr />
             <section className='projects'>
                 { PROJECT_LIST.map((project, id) => ProjectEntry(id, project)) }
             </section>
