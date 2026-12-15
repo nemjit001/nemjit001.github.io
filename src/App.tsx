@@ -7,11 +7,14 @@ function App() {
   return (
     <>
       <header className='header'>
-        <h1>Welcome to my Portfolio!</h1>
+        <h1>Tijmen Verhoef - Graphics Programmer</h1>
       </header>
       <main className='content'>
+        <hr />
         <AboutMe />
+        <hr />
         <Projects />
+        <hr />
         <SocialBlurbs />
       </main>
     </>

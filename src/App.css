@@ -6,26 +6,33 @@
   padding: 0rem 35rem;
 }
 
-@media (width < 1000px) {
+@media (1600px < width <= 1920px) {
   .content {
-    padding: 0rem;
+    padding: 0rem 30rem;
   }
 }
 
-@media (100px <= width < 800px) {
+@media (1280px < width <= 1600px) {
+  .content {
+    padding: 0rem 20rem;
+  }
+}
+
+@media (800px < width <= 1280px) {
+  .content {
+    padding: 0rem 12rem;
+  }
+}
+
+@media (100px < width <= 800px) {
   .content {
     padding: 0rem 5rem;
   }
 }
 
-@media (800px <= width < 1280px) {
+@media (width <= 100px) {
   .content {
-    padding: 0rem 10rem;
+    padding: 0rem;
   }
 }
 
-@media (1280px <= width < 1600px) {
-  .content {
-    padding: 0rem 25rem;
-  }
-}
